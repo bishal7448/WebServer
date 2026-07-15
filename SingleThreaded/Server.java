@@ -14,7 +14,7 @@ public class Server {
 
         while(true) {
             try{
-              System.out.println("Server is listening on port " + port + "...");
+                System.out.println("Server is listening on port " + port + "...");
                 Socket acceptedSocket = serverSocket.accept();
                 System.out.println("Connection is accepted from client " + acceptedSocket.getRemoteSocketAddress());
                 PrintWriter toClient = new PrintWriter(acceptedSocket.getOutputStream());
