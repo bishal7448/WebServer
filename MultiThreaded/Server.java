@@ -14,6 +14,18 @@ public class Server {
                 ex.printStackTrace();
             }
         };
+
+        // return new Consumer<Socket>() {
+        //     @Override
+        //     public void accept(Socket clientSocket) {
+        //         try (PrintWriter toClient = new PrintWriter(clientSocket.getOutputStream(), true)) {
+        //             System.out.println("Server is connected with port " + clientSocket.getRemoteSocketAddress());
+        //             toClient.println("Hello from server " + clientSocket.getInetAddress());
+        //         } catch (IOException ex) {
+        //             ex.printStackTrace();
+        //         }
+        //     }
+        // };
     }
 
     public static void main(String[] args) {

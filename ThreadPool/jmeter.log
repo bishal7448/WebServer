@@ -1,0 +1,22 @@
+2026-07-24 00:44:29,436 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-07-24 00:44:29,474 INFO o.a.j.JMeter: Loading user properties from: C:\apache-jmeter-5.6.3\bin\user.properties
+2026-07-24 00:44:29,487 INFO o.a.j.JMeter: Loading system properties from: C:\apache-jmeter-5.6.3\bin\system.properties
+2026-07-24 00:44:29,492 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-07-24 00:44:29,492 INFO o.a.j.JMeter: Version 5.6.3
+2026-07-24 00:44:29,492 INFO o.a.j.JMeter: java.version=23.0.2
+2026-07-24 00:44:29,492 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+2026-07-24 00:44:29,492 INFO o.a.j.JMeter: os.name=Windows 11
+2026-07-24 00:44:29,493 INFO o.a.j.JMeter: os.arch=amd64
+2026-07-24 00:44:29,493 INFO o.a.j.JMeter: os.version=10.0
+2026-07-24 00:44:29,493 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-07-24 00:44:29,493 INFO o.a.j.JMeter: java.awt.headless=null
+2026-07-24 00:44:29,493 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-07-24 00:44:29,493 INFO o.a.j.JMeter: Available Processors =16
+2026-07-24 00:44:29,507 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-07-24 00:44:29,507 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-07-24 00:44:29,508 INFO o.a.j.JMeter: JMeterHome=C:\apache-jmeter-5.6.3
+2026-07-24 00:44:29,508 INFO o.a.j.JMeter: user.dir  =G:\My Drive\Projects\WebServer\ThreadPool
+2026-07-24 00:44:29,510 INFO o.a.j.JMeter: PWD       =G:\My Drive\Projects\WebServer\ThreadPool
+2026-07-24 00:44:29,511 INFO o.a.j.JMeter: IP: 192.168.150.76 Name: MSI FullName: MSI
+2026-07-24 00:44:29,530 INFO o.a.j.JMeter: Loaded icon properties from org/apache/jmeter/images/icon.properties
+2026-07-24 00:44:29,764 INFO o.a.j.JMeterGuiLauncher: Setting LAF to: com.github.weisj.darklaf.DarkLaf:com.github.weisj.darklaf.theme.DarculaTheme
