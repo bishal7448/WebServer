@@ -1,0 +1,5 @@
+Hello, World!
+This is a sample text file.
+Java file reading is easy.
+Line 4: 12345
+Line 5: Goodbye!

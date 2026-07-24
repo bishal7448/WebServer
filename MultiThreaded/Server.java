@@ -2,14 +2,22 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.function.Consumer;
 
 public class Server {
+    public String message() throws IOException {
+        String content = Files.readString(Path.of("../utils/data.txt"));
+        return content;
+    }
+
     public Consumer<Socket> getConsumer() {
         return (clientSocket) -> {
             try (PrintWriter toClient = new PrintWriter(clientSocket.getOutputStream(), true)) {
                 System.out.println("Server is connected with port " + clientSocket.getRemoteSocketAddress());
-                toClient.println("Hello from server " + clientSocket.getInetAddress());
+                toClient.println(message() + clientSocket.getInetAddress());
+                System.out.println(message() + clientSocket.getInetAddress());
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
