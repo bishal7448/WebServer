@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebServer</title><meta name="description" content="Three Java socket servers compared: single-threaded, one thread per client, and a fixed thread pool, with JMeter load tests.">
+<meta property="og:title" content="WebServer"><meta property="og:description" content="Three Java socket servers compared: single-threaded, one thread per client, and a fixed thread pool, with JMeter load tests."><meta property="og:type" content="website"><meta property="og:url" content="https://bishal7448.github.io/WebServer/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3fbb'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700;800&display=swap">
+<style>:root{--a:#1d3fbb;--ai:#fff;--b:#ffd23f;--bi:#1a1a2e;--ink:#14162b;--tint:#eef1fc;--f:"Familjen Grotesk"}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--f),system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.hero{background:var(--a);color:var(--ai);padding:26px 0 60px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600}
+nav a{color:inherit;padding:10px 0}nav div{display:flex;gap:22px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;margin-top:36px}
+h1{font-size:clamp(36px,5vw,54px);line-height:1.05;margin:0 0 18px;font-weight:800;text-wrap:balance}
+.top>div:first-child>p{font-size:19px;max-width:34em;margin:0 0 26px}
+.btn{display:inline-block;background:var(--b);color:var(--bi);border:0;border-radius:8px;padding:12px 20px;min-height:46px;font:700 16px var(--f),sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.fig{background:#fff;color:var(--ink);border-radius:14px;padding:22px}
+section{padding:64px 0}section.t{background:var(--tint)}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 26px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:30px 36px}.g p{margin:0}
+ol.g{list-style:none;padding:0;margin:0;counter-reset:s}ol.g li{border-top:4px solid var(--a);padding-top:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid #0002;vertical-align:top}
+.scroll{overflow-x:auto}
+pre{background:var(--ink);color:#fff;border-radius:10px;padding:18px 20px;overflow-x:auto;font:15px/1.7 ui-monospace,Consolas,monospace;margin:0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+label{font-weight:600;display:block;font-size:15px}input,textarea,select{font:16px var(--f),sans-serif;width:100%;padding:10px 12px;border:1.5px solid #0004;border-radius:8px;background:#fff;color:inherit}input[type=range]{padding:0;height:32px;accent-color:var(--a)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.note{font-size:15px;opacity:.8;margin:14px 0 0}
+footer{background:var(--ink);color:#fff;padding:36px 0}footer a{color:#fff}footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:22px}section{padding:46px 0}.fig{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ctl{display:flex;gap:18px;align-items:end;flex-wrap:wrap}.ctl>div{flex:1 1 180px}.lane{margin-top:18px}.lane header{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:16px}.lane header span{font-weight:400}.cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin-top:8px}.cells i{aspect-ratio:1;border-radius:4px;background:#d9dff3}.cells i.r{background:#ffb800}.cells i.d{background:#1d3fbb}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:36px}.big b{display:block;font-size:clamp(48px,7vw,76px);line-height:1;color:var(--a);margin-bottom:10px}</style></head><body>
+<header class="hero"><div class="w"><nav><span>WebServer</span><div><a href="https://github.com/bishal7448/WebServer">GitHub</a></div></nav>
+<div class="top"><div><h1>One port, three ways to serve a crowd</h1><p>The same Java socket server written three times: one client at a time, a new thread for every client, and a fixed pool of ten threads.</p><a class="btn" href="https://github.com/bishal7448/WebServer">View the code</a></div><div class="fig"><div class="ctl"><div><label for="n">Clients: <b id="nv">40</b></label><input type="range" id="n" min="1" max="80" value="40"></div><button class="btn" id="go">Send requests</button></div><div id="lanes"></div><p class="note">Simulation. Each request takes 200 ms of work here, so you can see the queue form.</p></div></div></div></header>
+<main><section class=""><div class="w"><h2>How each version works</h2><div class="scroll"><table><thead><tr><th>Version</th><th>What happens on connect</th><th>Good at</th><th>Watch out for</th></tr></thead><tbody><tr><td><b>SingleThreaded</b></td><td>Handles the client on the main thread, then accepts the next one</td><td>Being simple to read</td><td>Every client waits for the one in front</td></tr><tr><td><b>MultiThreaded</b></td><td>Starts a new <code>Thread</code> for every client</td><td>Short waits under moderate load</td><td>Thread count grows with traffic, with no limit</td></tr><tr><td><b>ThreadPool</b></td><td>Hands the client to <code>Executors.newFixedThreadPool(10)</code></td><td>Steady memory use under load</td><td>Extra clients queue until a thread is free</td></tr></tbody></table></div></div></section><section class="t"><div class="w"><h2>What JMeter measured</h2><div class="big"><div><b>60,000</b><span>requests to the thread pool server, average response rounding to 0 ms, at about 60,008 requests per minute</span></div><div><b>264,713</b><span>requests to the thread-per-client server when the screenshot was taken, averaging 11 ms with a deviation of 197 ms</span></div></div><p class="note">The two runs used different load settings, so treat them as separate observations and not as a head-to-head score. The screenshots and the JMeter plan are in the repository.</p></div></section><section class=""><div class="w"><h2>Run it yourself</h2><pre>git clone https://github.com/bishal7448/WebServer.git
+cd WebServer/MultiThreaded
+javac *.java
+java Server      # terminal 1, listens on port 8010
+java Client      # terminal 2, opens 100 connections</pre></div></section></main>
+<footer><div class="w"><span>Built by <a href="https://github.com/bishal7448">Bishal Saha</a></span><a href="https://github.com/bishal7448/WebServer">github.com/bishal7448/WebServer</a></div></footer>
+<script>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L=[['Single thread',n=>1],['Thread per client',n=>n],['Pool of 10',n=>10]],W=200;let raf;
+const n=$('#n'),build=()=>{$('#nv').textContent=n.value;$('#lanes').innerHTML=L.map(([t],i)=>`<div class="lane"><header>${t}<span id="t${i}"></span></header><div class="cells">${'<i></i>'.repeat(+n.value)}</div></div>`).join('')};
+const paint=t=>{let busy=false;$$('.lane').forEach((l,i)=>{const c=+n.value,k=L[i][1](c),end=Math.ceil(c/k)*W;[...l.querySelectorAll('i')].forEach((e,j)=>{const s=Math.floor(j/k)*W;e.className=t>=s+W?'d':t>=s?'r':''});$('#t'+i).textContent=(Math.min(t,end)/1000).toFixed(1)+' s';if(t<end)busy=true});return busy};
+const run=()=>{cancelAnimationFrame(raf);build();if(matchMedia('(prefers-reduced-motion:reduce)').matches){paint(1e9);return}const s=performance.now();const f=x=>{if(paint(x-s))raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+n.addEventListener('input',()=>{cancelAnimationFrame(raf);build();paint(1e9)});$('#go').addEventListener('click',run);run();
+}</script></body></html>
