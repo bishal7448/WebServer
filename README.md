@@ -2,7 +2,7 @@
 
 One Java socket server written three ways, to see how each one copes when many clients connect at once.
 
-**Website and simulation:** [bishal7448.github.io/WebServer/](https://bishal7448.github.io/WebServer/)
+**Website and simulation:** [bishal7448.github.io/WebServer/](https://bishal7448.github.io/WebServer)
 
 ## The three versions
 
